@@ -2,25 +2,22 @@
 #define COMMON\_TYPES\_H 
 #include <string>
 
-// โครงสร้างข้อมูลประวัติการสั่งซื้อ (Input Data)
-struct Transaction {
-    std::string transaction_id;
-    std::string product_id;
-    int quantity;
-};
+// 1.โครงสร้างข้อมูลประวัติการสั่งซื้อ (Input Data Format) 
+// ใช้อ่านข้อมูล Raw Dataset เข้ามาในระบบ 
 
-// โครงสร้างข้อมูลสรุปยอดขายสินค้า (Aggregated Data)
-struct ProductSales {
-    std::string product_id;
-    int total_sales;
-};
-
-#endif
+struct Transaction { 
+    std::string transaction\_id; // รหัสอ้างอิงรายการสั่งซื้อ (เช่น "TX001") 
+    std::string product\_id; // รหัสสินค้า (เช่น "P\_Laptop") 
+    int quantity; // จำนวนชิ้นที่สั่งซื้อในรายการนั้น 
+    };
 
 
+// 2.โครงสร้างข้อมูลสรุปยอดขายสินค้า (Aggregated Sales Format) 
+// เป็นอินเทอร์เฟซกลางส่งต่อให้ M2, M3 และ M4 
 
-
-
+struct ProductSales { 
+    std::string product\_id; // รหัสสินค้า 
+    int total\_sales; // ยอดขายสุทธิรวมสะสมจาก Hash Table
 
 
 
