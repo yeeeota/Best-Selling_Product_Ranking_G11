@@ -1,3 +1,5 @@
+//ไฟล์ที่ 1 โครงสร้างข้อมูลกลาง types.hpp
+
 #ifndef TYPES_HPP // ตรวจสอบว่าสัญลักษณ์ TYPES_HPP เคยถูกประกาศหรือยัง (ป้องกันการ include ไฟล์ซ้ำ)
 #define TYPES_HPP // ประกาศสัญลักษณ์ TYPES_HPP สำหรับทำ Header Guard
 #include <string> // นำเข้า Library สำหรับใช้งานตัวแปรข้อความ (std::string)
