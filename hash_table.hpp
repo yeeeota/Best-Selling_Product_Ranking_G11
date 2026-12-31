@@ -1,5 +1,9 @@
-#ifndef HASH_TABLE_HPP // Header Guard ป้องกันการ include ซ้ำ
-#define HASH_TABLE_HPP // ประกาศสัญลักษณ์ HASH_TABLE_HPP
+//ไฟล์ที่ 2 Hash Table รวมยอดขาย
+
+// Header Guard ป้องกันการ include ซ้ำ
+#ifndef HASH_TABLE_HPP
+//ประกาศสัญลักษณ์ HASH_TABLE_HPP
+#define HASH_TABLE_HPP 
 
 #include <unordered_map> // Hash Table สำหรับเก็บยอดขายสะสมแยกตาม product_id
 #include <vector>        // Vector สำหรับเก็บข้อมูลไดนามิก
@@ -30,7 +34,6 @@ public:
             };
         }
     }
-
     // ฟังก์ชันดึงข้อมูลสินค้าที่รวมยอดขายแล้วออกมาเป็น Vector ส่งต่อให้เพื่อน
     std::vector<ProductSales> getAggregatedProducts() const {
         std::vector<ProductSales> product_list; // สร้าง Vector เปล่าสำหรับเก็บผลลัพธ์
