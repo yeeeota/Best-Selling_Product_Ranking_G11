@@ -1,4 +1,4 @@
-//Merge Sort จัดอันดับสินค้าขายดี - Approach A
+// ไฟล์ที่ 3 Merge Sort จัดอันดับสินค้าขายดี - Approach A
 
 #ifndef MERGE_SORT_HPP // Header Guard ป้องกันการ include ซ้ำ
 #define MERGE_SORT_HPP // ประกาศสัญลักษณ์ MERGE_SORT_HPP
