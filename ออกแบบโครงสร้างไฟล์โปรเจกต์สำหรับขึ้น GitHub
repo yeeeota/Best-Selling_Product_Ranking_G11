@@ -1,0 +1,17 @@
+ออกแบบโครงสร้างไฟล์โปรเจกต์สำหรับขึ้น GitHub
+
+project-g11-best-selling
+├── include
+│  ├── types.hpp               -- [M1] Data Structure กลาง 
+│  ├── hash_table.hpp          -- [M1] Hash Table รวมยอดขาย
+│  ├── merge_sort.hpp          -- [M1] Approach A (Merge Sort) 
+│  ├── min_heap.hpp            -- [M2] Approach B (Min Heap) 
+│  └── stack_linkedlist.h      -- [M3/M4] Infix-&gt;Postfix ภาษา C
+├── src
+│  ├── main.cpp                -- [M4] Main App / GUI Linker 
+│  └── infix_postfix.c         -- [M3/M4] โปรแกรมภาษา C
+├── data 
+│  └── transactions_sample.csv -- [M3] Dataset ประวัติการซื้อ 
+└── README.md
+
+
