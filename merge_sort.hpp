@@ -64,6 +64,16 @@ public:
             mergeSortHelper(products, 0, static_cast<int>(products.size()) - 1); // เริ่มเรียงตั้งแต่ดัชนี 0 ถึง N-1
         }
     }
+// ⭐⭐⭐ ตัดเอาเฉพาะสินค้า Top-K อันดับแรกออกมาใช้งาน 
+static std::vector<ProductSales> getTopK(const std::vector<ProductSales>& sorted_products, int k) {
+        std::vector<ProductSales> top_k;
+        int limit = std::min(k, (int)sorted_products.size());
+        top_k.reserve(limit);
+        for (int i = 0; i < limit; i++) {
+            top_k.push_back(sorted_products[i]);
+        }
+        return top_k;
+    }
 };
 
 #endif // MERGE_SORT_HPP // สิ้นสุด Header Guard
