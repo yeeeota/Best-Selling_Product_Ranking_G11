@@ -24,12 +24,15 @@ int main() {
     std::vector<ProductSales> products = aggregator.getAggregatedProducts();
     // 4. เรียงลำดับยอดขายสินค้าจากมากไปน้อยด้วย Merge Sort (Approach A)
     MergeSorter::sort(products);
-    // 5. พิมพ์แสดงผลอันดับสินค้าขายดีทางหน้าจอ Console
-    std::cout << "=== Best-Selling Product Ranking (Merge Sort) ===\n";
-    for (size_t i = 0; i < products.size(); i++) {
-        std::cout << "Rank " << (i + 1) << ": " << products[i].product_name
-                  << " (ID: " << products[i].product_id << ")"
-                  << " - Total Sales: " << products[i].total_sales << " units\n";
+    // 5.กำหนดค่า K ที่ต้องการคัดเลือก และดึงเฉพาะ Top-K รายการ (เช่น K = 3) int K = 3; 
+    std::vector<ProductSales> top_k = MergeSorter::getTopK(products, K);
+
+    // 6. พิมพ์แสดงผลอันดับ Top-K สินค้าขายดีทางหน้าจอ Console
+    std::cout << "=== Top-" << K << " Best-Selling Product Ranking (Merge Sort) ===\n";
+    for (size_t i = 0; i < top_k.size(); i++) {
+        std::cout << "Rank " << (i + 1) << ": " << top_k[i].product_name
+                  << " (ID: " << top_k[i].product_id << ")"
+                  << " - Total Sales: " << top_k[i].total_sales << " units\n";
     }
     return 0; // จบการทำงานของโปรแกรมอย่างสมบูรณ์
 }
