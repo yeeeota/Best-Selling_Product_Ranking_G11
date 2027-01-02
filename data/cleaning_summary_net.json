@@ -1,0 +1,142 @@
+{
+  "source": "UCI Online Retail, Chen (2015), DOI 10.24432/C5BW33, CC BY 4.0",
+  "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d",
+  "output_sha256": "04d024344dc21b947ecb2d639ec973e41db6b9664ee587e39112ed63eac5d224",
+  "mode": "net",
+  "metric": "Net recorded paid merchandise units: sum signed quantities in the dataset period; rank only products with positive net units",
+  "assumption_exact_duplicates": "Exact duplicates across all eight fields are treated as duplicate records; this may remove legitimate identical lines.",
+  "preserved_granularity": "Original purchase line; no aggregation by product or invoice performed",
+  "funnel": [
+    {
+      "step": "Raw source",
+      "removed": 0,
+      "remaining": 541909
+    },
+    {
+      "step": "Exact duplicates",
+      "removed": 5268,
+      "remaining": 536641
+    },
+    {
+      "step": "A invoice prefixes (accounting adjustments)",
+      "removed": 3,
+      "remaining": 536638
+    },
+    {
+      "step": "Invalid/zero quantity",
+      "removed": 0,
+      "remaining": 536638
+    },
+    {
+      "step": "Fractional/overflow quantity",
+      "removed": 0,
+      "remaining": 536638
+    },
+    {
+      "step": "Invalid/nonpositive unit price",
+      "removed": 2510,
+      "remaining": 534128
+    },
+    {
+      "step": "Missing required fields",
+      "removed": 0,
+      "remaining": 534128
+    },
+    {
+      "step": "Non-product charges, samples and vouchers",
+      "removed": 2827,
+      "remaining": 531301
+    }
+  ],
+  "counts": {
+    "raw_rows": 541909,
+    "exact_duplicates": 5268,
+    "cancel_or_adjust_invoice": 3,
+    "zero_or_invalid_quantity": 0,
+    "fractional_or_overflow_quantity": 0,
+    "nonpositive_or_invalid_price": 2510,
+    "missing_required_fields": 0,
+    "non_product_or_voucher": 2827,
+    "clean_rows": 531301
+  },
+  "excluded_invoice_prefixes": {
+    "A": 3
+  },
+  "excluded_non_product_codes": {
+    "AMAZONFEE": 34,
+    "BANK CHARGES": 37,
+    "C2": 143,
+    "DOT": 707,
+    "GIFT_0001_10": 8,
+    "GIFT_0001_20": 9,
+    "GIFT_0001_30": 7,
+    "GIFT_0001_40": 3,
+    "GIFT_0001_50": 4,
+    "M": 561,
+    "POST": 1252,
+    "S": 62
+  },
+  "unique_invoices": 23276,
+  "unique_products": 3924,
+  "rankable_positive_products": 3896,
+  "signed_quantity_summary": {
+    "positive_rows": 522540,
+    "positive_units": 5561387,
+    "negative_rows": 8761,
+    "negative_units": 271227
+  },
+  "total_quantity": 5290160,
+  "max_product_quantity": 56427,
+  "reference_top10": [
+    {
+      "product_id": "22197",
+      "product_name": "SMALL POPCORN HOLDER",
+      "total_sales": 56427
+    },
+    {
+      "product_id": "84077",
+      "product_name": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+      "total_sales": 53751
+    },
+    {
+      "product_id": "85099B",
+      "product_name": "JUMBO BAG RED RETROSPOT",
+      "total_sales": 47256
+    },
+    {
+      "product_id": "84879",
+      "product_name": "ASSORTED COLOUR BIRD ORNAMENT",
+      "total_sales": 36282
+    },
+    {
+      "product_id": "21212",
+      "product_name": "PACK OF 72 RETROSPOT CAKE CASES",
+      "total_sales": 36016
+    },
+    {
+      "product_id": "85123A",
+      "product_name": "WHITE HANGING HEART T-LIGHT HOLDER",
+      "total_sales": 35063
+    },
+    {
+      "product_id": "23084",
+      "product_name": "RABBIT NIGHT LIGHT",
+      "total_sales": 30631
+    },
+    {
+      "product_id": "22492",
+      "product_name": "MINI PAINT SET VINTAGE",
+      "total_sales": 26437
+    },
+    {
+      "product_id": "22616",
+      "product_name": "PACK OF 12 LONDON TISSUES",
+      "total_sales": 26095
+    },
+    {
+      "product_id": "21977",
+      "product_name": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "total_sales": 24719
+    }
+  ]
+}
