@@ -24,7 +24,8 @@ int main() {
     std::vector<ProductSales> products = aggregator.getAggregatedProducts();
     // 4. เรียงลำดับยอดขายสินค้าจากมากไปน้อยด้วย Merge Sort (Approach A)
     MergeSorter::sort(products);
-    // 5.กำหนดค่า K ที่ต้องการคัดเลือก และดึงเฉพาะ Top-K รายการ (เช่น K = 3) int K = 3; 
+    // 5. กำหนดค่า K ที่ต้องการคัดเลือก
+    int K = 3;
     std::vector<ProductSales> top_k = MergeSorter::getTopK(products, K);
 
     // 6. พิมพ์แสดงผลอันดับ Top-K สินค้าขายดีทางหน้าจอ Console
