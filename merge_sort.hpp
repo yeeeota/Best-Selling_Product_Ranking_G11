@@ -4,6 +4,7 @@
 #define MERGE_SORT_HPP // ประกาศสัญลักษณ์ MERGE_SORT_HPP
 #include "types.hpp" // ดึงประเภทข้อมูล ProductSales มาใช้งาน
 #include <vector>    // ดึง std::vector มาใช้งาน
+#include <algorithm>
 // คลาสสำหรับการเรียงลำดับด้วย Merge Sort
 class MergeSorter {
 private:
@@ -24,8 +25,10 @@ private:
 
         // วนลูปเปรียบเทียบข้อมูลและนำตัวที่ยอดขายมากกว่าลงก่อน
         while (i < n1 && j < n2) {
-            // ถ้าฝั่งซ้ายขายได้มากกว่าหรือเท่ากับฝั่งขวา ให้เลือกฝั่งซ้ายก่อน (เรียงมากไปน้อย)
-            if (L[i].total_sales >= R[j].total_sales) {
+             // เรียงยอดขายจากมากไปน้อย หากเท่ากันให้เรียงรหัสสินค้าจากน้อยไปมาก
+             if (L[i].total_sales > R[j].total_sales ||
+                 (L[i].total_sales == R[j].total_sales &&
+                  L[i].product_id <= R[j].product_id)) {
                 arr[k] = L[i]; // นำข้อมูลจากฝั่งซ้ายวางลงใน Vector หลัก
                 i++;           // เลื่อนตัวชี้ฝั่งซ้ายไปตำแหน่งถัดไป
             } else {
@@ -66,6 +69,7 @@ public:
     }
 // ⭐⭐⭐ ตัดเอาเฉพาะสินค้า Top-K อันดับแรกออกมาใช้งาน 
 static std::vector<ProductSales> getTopK(const std::vector<ProductSales>& sorted_products, int k) {
+        if (k <= 0) return {};
         std::vector<ProductSales> top_k;
         int limit = std::min(k, (int)sorted_products.size());
         top_k.reserve(limit);
