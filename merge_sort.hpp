@@ -9,15 +9,15 @@
 class MergeSorter {
 private: // ฟังก์ชันผสาน (Merge) ข้อมูล 2 ส่วนที่เรียงแล้วเข้าด้วยกัน (เรียงจากมากไปน้อย)
     static void merge(std::vector<ProductSales>& arr, int left, int mid, int right) {
-        int n1 = mid - left + 1; // คำนวณจำนวนข้อมูลในฝั่งซ้าย
-        int n2 = right - mid;    // คำนวณจำนวนข้อมูลในฝั่งขวา
+        int n1 = mid - left + 1;
+        int n2 = right - mid;   
         std::vector<ProductSales> L(n1);
         std::vector<ProductSales> R(n2);
         for (int i = 0; i < n1; i++) L[i] = arr[left + i];
         for (int j = 0; j < n2; j++) R[j] = arr[mid + 1 + j];
-        int i = 0;    // ตัวชี้ตำแหน่งใน Vector L
-        int j = 0;    // ตัวชี้ตำแหน่งใน Vector R
-        int k = left; // ตัวชี้ตำแหน่งที่จะบันทึกกลับลงใน Vector หลัก arr
+        int i = 0;    
+        int j = 0;    
+        int k = left; 
         while (i < n1 && j < n2) { // วนลูปเปรียบเทียบข้อมูลและนำตัวที่ยอดขายมากกว่าลงก่อน
              if (L[i].total_sales > R[j].total_sales ||
                  (L[i].total_sales == R[j].total_sales &&
